@@ -1,0 +1,48 @@
+name: Desktop packages
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, macos-15, macos-15-intel, ubuntu-22.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -X utf8 tools/check_tree.py
+      - name: Get the reference engine for tests only
+        uses: actions/checkout@v4
+        with:
+          repository: herrbimmer/IDEmu
+          ref: 6f0780028c760db40d035b1138458713cfac59b2
+          path: .engine-test
+          persist-credentials: false
+      - name: Build and run the extracted Windows package
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          python -B -X utf8 tools/build_desktop.py --engine .engine-test --gui-test
+      - name: Build and run the extracted macOS or Linux package
+        if: runner.os != 'Windows'
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a python -B -X utf8 tools/build_desktop.py --engine .engine-test --gui-test
+          else
+            python -B -X utf8 tools/build_desktop.py --engine .engine-test --gui-test
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BMWEmu-${{ matrix.runner }}
+          path: dist/BMWEmu-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

@@ -1,0 +1,14 @@
+Independent, noncommercial research project based on IDEmu and HMIEmu.
+This project is maintained independently of the upstream projects and is not affiliated with BMW AG.
+
+Required Notice: Copyright 2026 IDEmu contributors
+Required Notice: Copyright HMIEmu contributors
+
+Upstream terms: https://polyformproject.org/licenses/noncommercial/1.0.0
+See the original notices and license files for exceptions. Separately licensed components retain their own terms.
+No rights to BMW firmware or other proprietary content are granted by these licenses.
+
+BMWEmu changes include group setup, cockpit layout, display channels, coding controls,
+local file selection and the BetterCAN adapter. Upstream notices are in licenses/.
+Screenshots demonstrate interoperability with separately supplied software. All third-party
+marks and interface elements belong to their respective owners. No firmware rights are conveyed.
