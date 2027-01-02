@@ -6,7 +6,7 @@ import subprocess
 import sys
 import threading
 import queue
-from . import VERSION
+from . import COPYRIGHT, LICENSE_NAME, VERSION, license_text
 
 
 def open_window(root):
@@ -45,6 +45,31 @@ def open_window(root):
                        foreground='#d9eeff', padx=10, pady=8, borderwidth=0)
     log.grid(row=6, column=0, columnspan=2, sticky='nsew', pady=(14,0))
     log.configure(state='disabled')
+    legal = ttk.Frame(box)
+    legal.grid(row=7, column=0, columnspan=2, sticky='ew', pady=(10,0))
+    legal.columnconfigure(0, weight=1)
+    owner = t('Original BMWEmu contributions', 'BMWEmu 原创部分')
+    ttk.Label(legal, text=f'{owner} {COPYRIGHT}').grid(row=0, column=0, sticky='w')
+
+    def show_terms():
+        try:
+            text = license_text(root)
+        except OSError as exc:
+            messagebox.showerror(LICENSE_NAME, str(exc), parent=ui)
+            return
+        win = tk.Toplevel(ui)
+        win.title(t('Copyright and license', '版权与许可') + ' · BMWEmu')
+        win.transient(ui)
+        viewer = ScrolledText(win, width=82, height=23, wrap='word', padx=12, pady=12)
+        viewer.pack(fill='both', expand=True)
+        viewer.insert('1.0', text)
+        viewer.configure(state='disabled')
+        ttk.Button(win, text=t('Close', '关闭'), command=win.destroy).pack(pady=8)
+        win.bind('<Escape>', lambda _: win.destroy())
+        viewer.focus_set()
+
+    ttk.Button(legal, text=LICENSE_NAME, command=show_terms).grid(row=0, column=1, sticky='e')
+
     def write(msg):
         log.configure(state='normal')
         log.insert('end', msg.rstrip() + '\n')

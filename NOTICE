@@ -1,5 +1,17 @@
-Independent, noncommercial research project based on IDEmu and HMIEmu.
-This project is maintained independently of the upstream projects and is not affiliated with BMW AG.
+BMWEmu Community
+https://github.com/JackieZ123430/BMWEmu-Community
+
+Original BMWEmu contributions
+Required Notice: Copyright 2027 JackieZ123430
+
+The BMWEmu integration layer is licensed under the PolyForm Noncommercial
+License 1.0.0. See LICENSE or https://polyformproject.org/licenses/noncommercial/1.0.0
+When distributing copies, include the terms or their URL and retain all
+applicable lines beginning with "Required Notice:" in this file.
+
+Upstream contributions
+BMWEmu is based on IDEmu and HMIEmu. It is maintained independently of
+these projects and is not affiliated with BMW AG or BeamNG.
 
 Required Notice: Copyright 2026 IDEmu contributors
 Required Notice: Copyright HMIEmu contributors

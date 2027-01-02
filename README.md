@@ -373,6 +373,8 @@ When reporting an issue, include the head unit version, cluster pairing, display
 
 ## License
 
+**Original BMWEmu contributions © 2027 [JackieZ123430](https://github.com/JackieZ123430).** When sharing the integration software, include the [license terms](LICENSE) or their [URL](https://polyformproject.org/licenses/noncommercial/1.0.0) and the applicable `Required Notice:` lines from [NOTICE](NOTICE).
+
 BMWEmu is an independent, noncommercial research project. The integration layer uses [PolyForm Noncommercial 1.0.0](LICENSE). See [NOTICE](NOTICE) and [distribution scope](docs/RIGHTS.md) for component terms and exceptions. Firmware, databases, maps, games and third-party interfaces remain subject to their respective owners’ licenses. BMWEmu has no official affiliation with BMW AG, BeamNG or the projects below.
 
 ## References and acknowledgements
@@ -394,6 +396,7 @@ Thank you to the maintainers and contributors whose work made the head unit, ins
 
 [Head unit upstream notice](licenses/IDEmu-NOTICE) · [Cluster upstream notice](licenses/HMIEmu-NOTICE)
 
+- Required Notice: Copyright 2027 JackieZ123430
 - Required Notice: Copyright 2026 IDEmu contributors
 - Required Notice: Copyright HMIEmu contributors
 

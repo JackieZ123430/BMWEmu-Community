@@ -373,6 +373,8 @@ Invoke-RestMethod "$base/api/game-link" |
 
 ## 许可证
 
+**BMWEmu 原创部分 © 2027 [JackieZ123430](https://github.com/JackieZ123430)。** 分发整合软件时，请附上[许可全文](LICENSE)或[许可原文网址](https://polyformproject.org/licenses/noncommercial/1.0.0)，并保留 [NOTICE](NOTICE) 中适用的 `Required Notice:` 声明行。
+
 BMWEmu 是独立的非商业研究项目，整合层采用 [PolyForm Noncommercial 1.0.0](LICENSE)。各组件的授权范围和例外见 [NOTICE](NOTICE) 与 [分发范围](docs/RIGHTS.md)。固件、数据库、地图、游戏和第三方界面等仍由各自权利人授权。项目与 BMW AG、BeamNG 及以下项目均无官方隶属关系。
 
 ## 参考项目与致谢
@@ -394,6 +396,7 @@ BMWEmu 是独立的非商业研究项目，整合层采用 [PolyForm Noncommerci
 
 [车机上游声明](licenses/IDEmu-NOTICE) · [仪表上游声明](licenses/HMIEmu-NOTICE)
 
+- Required Notice: Copyright 2027 JackieZ123430
 - Required Notice: Copyright 2026 IDEmu contributors
 - Required Notice: Copyright HMIEmu contributors
 

@@ -5,6 +5,7 @@
     "新建虚拟机": ["New VM","Nova VM","Nueva VM","Nouvelle VM","Neue VM","Nuova VM","Yeni sanal makine","Создать ВМ","仮想マシンを作成"],
     "驾驶舱": ["Cockpit","Cockpit","Cabina","Poste de conduite","Cockpit","Abitacolo","Kokpit","Кокпит","コックピット"],
     "快速查找": ["Quick search","Busca rápida","Búsqueda rápida","Recherche rapide","Schnellsuche","Ricerca rapida","Hızlı arama","Быстрый поиск","クイック検索"],
+    "版权与声明": ["Copyright and notices","Direitos autorais e avisos","Derechos de autor y avisos","Droits d’auteur et mentions","Urheberrecht und Hinweise","Copyright e avvisi","Telif hakkı ve bildirimler","Авторские права и уведомления","著作権と通知"],
     "关于 BMWEmu": ["About BMWEmu","Sobre o BMWEmu","Acerca de BMWEmu","À propos de BMWEmu","Über BMWEmu","Info su BMWEmu","BMWEmu hakkında","О BMWEmu","BMWEmu について"],
     "文件目录": ["Files","Arquivos","Archivos","Fichiers","Dateien","File","Dosyalar","Файлы","ファイル"],
     "固件来源": ["Firmware sources","Fontes de firmware","Fuentes de firmware","Sources du firmware","Firmware-Quellen","Origini firmware","Yazılım kaynakları","Источники прошивки","ファームウェアの選択"],
@@ -907,12 +908,15 @@
       const d=el153('dialog','simpleDialog kdAbout');
       d.setAttribute('aria-label',bmText('关于 BMWEmu'));
       const close=button153(IDE.t('Close'),'close',()=>d.close(),'btn');
+      const notices=el153('a','',bmText('版权与声明'));
+      notices.href='https://github.com/JackieZ123430/BMWEmu-Community/blob/main/NOTICE';
+      notices.target='_blank';notices.rel='noopener noreferrer';
       const link=el153('a','','PolyForm Noncommercial 1.0.0');
       link.href='https://polyformproject.org/licenses/noncommercial/1.0.0';link.target='_blank';link.rel='noopener noreferrer';
       d.append(div153('dialogHeading',el153('h2','','BMWEmu'),close),
         el153('p','',bmText('BMWEmu 将车机、原厂仪表和虚拟车辆信号整合到同一个驾驶舱。')),
         el153('p','',bmText('主项目限非商业用途。单独授权的组件遵循各自的许可条款。固件由使用者在本地提供。')),
-        link,el153('p','',bmText('参考与致谢 · IDEmu 车机仿真、HMIEmu 仪表仿真、NBT EVO Toolkit 编码释义。')),el153('pre','','Required Notice: Copyright 2026 IDEmu contributors\nRequired Notice: Copyright HMIEmu contributors'));
+        link,' · ',notices,el153('p','',bmText('参考与致谢 · IDEmu 车机仿真、HMIEmu 仪表仿真、NBT EVO Toolkit 编码释义。')),el153('pre','','Required Notice: Copyright 2027 JackieZ123430\nRequired Notice: Copyright 2026 IDEmu contributors\nRequired Notice: Copyright HMIEmu contributors'));
       d.append(el153('p','',bmText('本项目与 BMW AG 无隶属关系，未获其背书。')));
       d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     },'kdAboutButton');

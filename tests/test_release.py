@@ -1,5 +1,6 @@
 """Rehearse installation only in temporary directories."""
 from pathlib import Path
+import io
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,13 @@ import BMWEmu as cli
 
 
 class Release(unittest.TestCase):
+    def test_license_does_not_require_runtime(self):
+        output = io.StringIO()
+        with patch.object(sys, 'argv', ['BMWEmu.py', '--license']), patch.object(sys, 'stdout', output):
+            self.assertEqual(cli.main(), 0)
+        for name in ('NOTICE', 'LICENSE'):
+            self.assertIn((cli.ROOT / name).read_text(encoding='utf8').strip(), output.getvalue())
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

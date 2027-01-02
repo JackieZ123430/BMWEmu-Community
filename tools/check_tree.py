@@ -83,6 +83,21 @@ def readme_signature(filename):
 
 default_readme = readme_signature('README.md')
 translated_readme = readme_signature('README.zh-CN.md')
+notice_lines = re.findall(r'^Required Notice:.*$', (root / 'NOTICE').read_text(encoding='utf8'), re.M)
+expected = ['Required Notice: Copyright 2027 JackieZ123430']
+for upstream in ('IDEmu', 'HMIEmu'):
+    original = (root / 'licenses' / (upstream + '-NOTICE')).read_text(encoding='utf8')
+    expected.extend(re.findall(r'^Required Notice:.*$', original, re.M))
+for line in expected:
+    if line not in notice_lines:
+        errors.append('Missing from NOTICE: ' + line)
+for name in ('README.md', 'README.zh-CN.md', 'docs/RIGHTS.md', 'docs/index.html',
+             'src/idrive_link/garage.js'):
+    text = (root / name).read_text(encoding='utf8')
+    for line in notice_lines:
+        if line not in text:
+            errors.append(f'{name} missing {line}')
+
 readme_media = {u.replace(video_url, 'docs/video/') for u in default_readme['links and images']
                 if u.startswith(('docs/motion/', video_url))}
 for unused in sorted(media - readme_media):

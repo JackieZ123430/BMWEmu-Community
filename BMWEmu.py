@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 import unittest
-from desktop import VERSION, native
+from desktop import COPYRIGHT, LICENSE_NAME, VERSION, license_text, native
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
@@ -109,11 +109,13 @@ def main():
     if len(sys.argv) == 1:
         from desktop.launcher import open_window
         return open_window(ROOT)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__,
+        epilog=f'Original BMWEmu contributions {COPYRIGHT} · {LICENSE_NAME}')
     parser.add_argument('--version', action='version', version='BMWEmu ' + VERSION)
     parser.add_argument('--no-browser', action='store_true', help='Keep the browser closed on startup')
     group = parser.add_mutually_exclusive_group(required=True)
     for flag, help_text in [
+        ('license', 'Print the copyright notices and license terms'),
         ('self-test', 'Run local tests without firmware or a game'),
         ('listen', 'Monitor the local BetterCAN stream without driving any VM'),
         ('check', 'Compare local sources against the target BMWEmu runtime'),
@@ -122,6 +124,9 @@ def main():
         group.add_argument('--' + flag, action='store_true', help=help_text)
     parser.add_argument('--runtime', type=Path, default=os.getenv('BMWEMU_RUNTIME'))
     opts = parser.parse_args()
+    if opts.license:
+        print(license_text(ROOT))
+        return 0
     if opts.self_test:
         suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'))
         if not suite.countTestCases():

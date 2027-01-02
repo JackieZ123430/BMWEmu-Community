@@ -197,6 +197,11 @@ function highlightSection() {
   sections.forEach((link, i) => link.classList.toggle('current', current === i));
 }
 window.addEventListener('scroll', highlightSection, {passive: true});
+function revealLicense() {
+  if (location.hash === '#license') one('#license').open = true;
+}
+window.addEventListener('hashchange', revealLicense);
+revealLicense();
 highlightSection();
 localize();
 render();
