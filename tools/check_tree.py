@@ -10,6 +10,8 @@ names = (subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().s
 allowed = {'.py', '.cpp', '.css', '.js', '.md', '.yml'}
 files = set(names)
 errors = []
+media = set()
+video_url = 'https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/'
 for name in names:
     path = root / name
     if not path.is_file() or path.is_symlink():
@@ -18,6 +20,17 @@ for name in names:
     if name.startswith('docs/images/') and path.suffix == '.png':
         if not path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
             errors.append(name)
+        continue
+    if re.fullmatch(r'docs/(motion/[a-z0-9-]+\.gif|video/[a-z0-9-]+\.mp4)', name):
+        media.add(name)
+        with path.open('rb') as stream:
+            header = stream.read(16)
+        if path.suffix == '.gif':
+            valid = header.startswith(b'GIF89a')
+        else:
+            valid = header[4:8] == b'ftyp'
+        if not valid:
+            errors.append('Invalid recording format: ' + name)
         continue
     if path.suffix not in allowed and name not in {'.gitignore', '.gitattributes', 'LICENSE', 'NOTICE',
             'licenses/IDEmu-NOTICE', 'licenses/IDEmu-LICENSE', 'licenses/HMIEmu-NOTICE', 'licenses/HMIEmu-LICENSE'}:
@@ -29,7 +42,11 @@ for name in names:
     if re.search(r'(?i)\b[A-Z]:[\\/]Users[\\/]|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}',text):
         errors.append('Private data in ' + name)
     if path.suffix == '.md':
-        for url in re.findall(r'(?:\]\(|src=")([^")\s]+)', text):
+        for url in re.findall(r'(?:\]\(|src="|href=")([^")\s]+)', text):
+            if url.startswith(video_url):
+                if 'docs/video/' + url[len(video_url):] not in files:
+                    errors.append(f'{name} -> {url}')
+                continue
             if url.startswith(('http://', 'https://', '#')):
                 continue
             dest = (path.parent / url.split('#')[0]).resolve().relative_to(root).as_posix()
@@ -62,6 +79,10 @@ def readme_signature(filename):
 
 default_readme = readme_signature('README.md')
 translated_readme = readme_signature('README.zh-CN.md')
+readme_media = {u.replace(video_url, 'docs/video/') for u in default_readme['links and images']
+                if u.startswith(('docs/motion/', video_url))}
+for unused in sorted(media - readme_media):
+    errors.append('Recording missing from the README: ' + unused)
 for field, expected in default_readme.items():
     if translated_readme[field] != expected:
         errors.append('English and Chinese READMEs differ in ' + field)

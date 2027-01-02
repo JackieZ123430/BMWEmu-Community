@@ -2122,3 +2122,13 @@ html.st153 .idx-actions .bmwActions button.bmwGame{background:var(--bm-blue);col
 @media(max-width:620px){
  html.st153 body.idx-running .app.singleShell>#view{grid-row:auto;grid-column:1/-1}
 }
+
+/* Translated labels can be longer than Chinese, especially in the active row. */
+html.st153:not(:lang(zh)) .singleShell #view .bmFlow .vmActions {flex-wrap:wrap;row-gap:4px}
+html.st153:not(:lang(zh)) .singleShell #view .bmFlow .vmActions .btn {padding-inline:8px;min-width:0}
+html.st153:not(:lang(zh)) .singleShell #view .bmFlow :is(.vmLocale,.vmAddBoard,.vmLabels span,.vmBoard span) {white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+html.st153:not(:lang(zh)) .singleShell .sidebar :is(a,button) {white-space:normal;line-height:1.25}
+html.st153:not(:lang(zh)) .singleShell .sidebar :is(.nav a,.side-links button) {height:auto;min-height:34px}
+@media(min-width:1361px) {
+ html.st153:not(:lang(zh)) .singleShell #view .bmFlow .vmLine {grid-template-columns:minmax(190px,2fr) minmax(95px,1fr) minmax(108px,1fr) minmax(102px,1fr) minmax(100px,1fr) minmax(210px,1.25fr)}
+}

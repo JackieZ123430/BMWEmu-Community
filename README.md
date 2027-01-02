@@ -2,34 +2,44 @@
 
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 
-<p align="center">Run a BMW head unit and factory instrument cluster together on your PC, with manual controls or live BeamNG telemetry.</p>
+<p align="center"><strong>Head unit &nbsp;·&nbsp; Instrument cluster &nbsp;·&nbsp; RAM audio</strong><br>Explore BMW iDrive on your desktop with manual controls or live BeamNG telemetry.</p>
 
-<p align="center"><img src="docs/images/cockpit-xm.png" width="100%" alt="BMW XM cockpit with the instrument cluster, parking display, steering wheel keys and driving controls"><br>
-<sub>BMW XM G09 &nbsp; · &nbsp; MGU22 &nbsp; · &nbsp; iDrive 8 &nbsp; / &nbsp; Dual-screen cockpit</sub></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4"><img src="docs/motion/cockpit.gif" width="100%" alt="NBT Evo ID5 responds to the controller as the G30 High cluster changes from Comfort to Sport"></a><br>
+<sub>BMW X5 F15 &nbsp; · &nbsp; NBT Evo ID5 &nbsp; + &nbsp; G30 High &nbsp; · &nbsp; COMFORT → SPORT</sub></p>
+
+**Watch at original speed**　[ID5 + G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4)　·　[CIC High + 6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/cic-6wb.mp4)　·　[Full cockpit](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4)　**MP4**
 
 <p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">Download</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">Gallery</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#emulated-hardware">Hardware</a> &nbsp;·&nbsp; <a href="#connect-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#references-and-acknowledgements">Credits</a></p>
+
+### Three parts of the cockpit
+
+| Head unit · HU | Instrument cluster · KOMBI | Receiver Audio Module · RAM |
+| --- | --- | --- |
+| Turn the iDrive controller to scroll through the menus on the center display. | Change speed, gear or drive mode and watch the factory gauges respond. | On compatible ID8 setups, mix touch feedback, indicator clicks and parking sounds from a local sound bank. |
 
 ### Community edition
 
 This edition keeps the BMWEmu web cockpit, virtual machine groups, manual driving controls and BeamNG input. It excludes manual warning injection and front passenger door, occupancy and belt input. Other seat positions keep their original indices. The G-series instrument client retains text guidance, media and trip data. The auxiliary picture-in-picture video stream is omitted. Firmware may still generate its own warnings.
 
-The screenshot above shows the cockpit with an existing Windows runtime. The downloads contain integration sources and desktop tools. Engines, prepared runtime files, firmware and databases are separate. Screenshots in the gallery illustrate different local installations.
+The clips show local Windows installations. The two dual-display recordings use scripted speed, RPM and iDrive inputs. Compare their timing in the silent MP4s. GIFs use fewer frames to keep this page light. The three modules vary by platform. The ID5 clip shows the head unit and cluster. The RAM example uses ID8.
 
-## Head unit screenshots
+Downloads include desktop tools and integration code. Supply the engine, compatible runtime, firmware, databases and audio assets separately.
 
-From the four-way CCC menu to the iDrive X home screen, all eight images come directly from the emulator. Select any screen to see it at its original resolution.
+## Head units in action
+
+Compare the classic CCC menu, CIC list and iDrive tiles. CIC, ID5 and ID6 show recorded transitions. Select a preview to open its full-resolution still.
 
 <table>
   <tr>
     <td width="50%" align="center"><a href="docs/images/screen-ccc.png"><img src="docs/images/screen-ccc.png" width="100%" alt="CCC in the emulator · classic four-way menu"></a><br><strong>CCC</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-cic.png"><img src="docs/images/screen-cic.png" width="100%" alt="CIC High in the emulator · vertical main menu"></a><br><strong>CIC High</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-cic.png"><img src="docs/motion/cic-high.gif" width="100%" alt="CIC High in the emulator · vertical main menu"></a><br><strong>CIC High</strong></td>
   </tr>
   <tr>
     <td width="50%" align="center"><a href="docs/images/screen-id4.png"><img src="docs/images/screen-id4.png" width="100%" alt="NBT Evo ID4 in the emulator · media and navigation"></a><br><strong>NBT Evo · ID4</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-id5-f15.png"><img src="docs/images/screen-id5-f15.png" width="100%" alt="NBT Evo ID5 in the emulator · horizontal icon menu"></a><br><strong>NBT Evo · ID5</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-id5-f15.png"><img src="docs/motion/id5.gif" width="100%" alt="NBT Evo ID5 in the emulator · horizontal icon menu"></a><br><strong>NBT Evo · ID5</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-id6.png"><img src="docs/images/screen-id6.png" width="100%" alt="NBT Evo ID6 in the emulator · media, map and vehicle tiles"></a><br><strong>NBT Evo · ID6</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-id6.png"><img src="docs/motion/id6.gif" width="100%" alt="NBT Evo ID6 in the emulator · media, map and vehicle tiles"></a><br><strong>NBT Evo · ID6</strong></td>
     <td width="50%" align="center"><a href="docs/images/screen-id7.png"><img src="docs/images/screen-id7.png" width="100%" alt="MGU ID7 in the emulator · navigation and communication tiles"></a><br><strong>MGU · ID7</strong></td>
   </tr>
   <tr>
@@ -42,7 +52,7 @@ From the four-way CCC menu to the iDrive X home screen, all eight images come di
 
 ## Emulated hardware
 
-BMWEmu connects a head unit, an instrument cluster and vehicle signals in one virtual cockpit. Some platforms run factory software and firmware. Others emulate the interfaces an application needs. The table describes what is available with a complete runtime.
+With a complete runtime, the head unit handles menus, the cluster renders vehicle data, and compatible ID8 environments route sound events to a virtual RAM. Some modules run original software. Others reproduce the interfaces needed by the guest.
 
 | Module | Hardware or platform | What runs in the emulator |
 | --- | --- | --- |
@@ -54,6 +64,7 @@ BMWEmu connects a head unit, an instrument cluster and vehicle signals in one vi
 | iDrive X | G70, NA5 | An x86-64 environment runs the Android head unit interface and model-specific control services. |
 | F-series and i8 clusters | 6WB, i8 I12 | Cluster firmware runs with the functional and graphics processors connected to each other and to vehicle inputs. |
 | G-series clusters | G30 Mid, G30 High, M5 F90 | The functional and graphics subsystems exchange gear, speed and body signals to produce the factory display. |
+| RAM · Receiver Audio Module | ID8 · G60 / XM | The virtual audio mixer responds to head unit and cluster events. It supports volume, mute and stereo playback using local 24 kHz PCM assets. |
 | Displays and controls | CID center display, KOMBI cluster, HUD, iDrive controller | Depending on the environment, separate display feeds and inputs for rotation, presses, directional keys, touchpad and steering wheel buttons. |
 | Vehicle and peripherals | CAN, MOST, automotive Ethernet, GPS, PDC | Local virtual signals for ignition, lights, doors and lids, tire pressure and parking distances. |
 
@@ -116,9 +127,11 @@ Open [VM groups on this PC](http://127.0.0.1:8765/one-ui/index.html#/catalog) an
 
 Each row stores a configuration. Create “ID5 · Default” and “ID5 · Touchpad enabled” to compare coding changes on the same version. The list shows head unit and cluster thumbnails, resolution and language. Starting a group opens its cockpit.
 
-<p align="center"><img src="docs/images/library.png" width="758" alt="VM groups with desktop navigation on the left and settings and launch controls on the right"></p>
+<p align="center"><img src="docs/motion/library.gif" width="758" alt="VM groups with desktop navigation on the left and settings and launch controls on the right"></p>
 
 When you return to the list, the active group shows **Stop**. End that session before starting another group.
+
+The selector at the bottom of the sidebar changes the web interface. The Language column shows the head unit setting for each group. Changing the web language leaves existing coding and custom group names intact.
 
 ## Choose a head unit and version
 
@@ -126,11 +139,11 @@ When you return to the list, the active group shows **Stop**. End that session b
 
 Select **New VM** in the sidebar and choose a head unit generation. Select **Cluster only** to test an instrument cluster on its own.
 
-<p align="center"><img src="docs/images/families.png" width="758" alt="Head unit generations with previews of their respective interfaces"></p>
+<p align="center"><img src="docs/motion/families.gif" width="758" alt="Head unit generations with previews of their respective interfaces"></p>
 
 For example, NBT Evo ID4 has a vertical menu, ID5 has a row of icons and ID6 uses information tiles. Each version appears once. Even if your existing environments use different chassis settings, you will see one ID5 option here.
 
-<p align="center"><img src="docs/images/versions.png" width="758" alt="NBT Evo version selector with ID4, ID5 and ID6 side by side"></p>
+<p align="center"><img src="docs/motion/versions.gif" width="758" alt="NBT Evo version selector with ID4, ID5 and ID6 side by side"></p>
 
 The previews show screen size and pixel dimensions. Resolution belongs to the virtual device. Browser zoom changes only the display scale. When comparing interfaces, keep resolution and language fixed and change one coding parameter at a time.
 
@@ -138,20 +151,24 @@ The previews show screen size and pixel dimensions. Resolution belongs to the vi
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-6wb.png"><img src="docs/images/screen-6wb.png" width="100%" alt="F-series 6WB in the emulator · twin round dials"></a><br><strong>F-series 6WB</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-i8.png"><img src="docs/images/screen-i8.png" width="100%" alt="i8 I12 in the emulator · hybrid instrument cluster"></a><br><strong>i8 I12</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-6wb.png"><img src="docs/motion/6wb.gif" width="100%" alt="F-series 6WB in the emulator · twin round dials"></a><br><strong>F-series 6WB</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-i8.png"><img src="docs/motion/i8.gif" width="100%" alt="i8 I12 in the emulator · hybrid instrument cluster"></a><br><strong>i8 I12</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-g30-mid.png"><img src="docs/images/screen-g30-mid.png" width="100%" alt="G30 Mid in the emulator · mid-spec cluster"></a><br><strong>G30 Mid</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-g30-high.png"><img src="docs/images/screen-g30-high.png" width="100%" alt="G30 High in the emulator · high-spec cluster"></a><br><strong>G30 High</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-g30-mid.png"><img src="docs/motion/g30-mid.gif" width="100%" alt="G30 Mid in the emulator · mid-spec cluster"></a><br><strong>G30 Mid</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-g30-high.png"><img src="docs/motion/g30-high.gif" width="100%" alt="G30 High in the emulator · high-spec cluster"></a><br><strong>G30 High</strong></td>
   </tr>
 </table>
 
+<p align="center"><a href="docs/images/screen-m5.png"><img src="docs/motion/m5.gif" width="50%" alt="M5 F90 cluster accelerating during a recorded bench run"></a><br><strong>M5 F90</strong></p>
+
+**Cluster recordings · MP4**　[6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/6wb.mp4) · [G30 Mid](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/g30-mid.mp4) · [G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/g30-high.mp4)
+
 [View all five factory clusters, including the M5 F90](docs/GALLERY.md#原厂仪表)
 
-After choosing a head unit, decide whether to pair a cluster. Choose **Skip** to explore menus alone, or **Add cluster** to compare RPM, gear and warning displays. The page lists compatible combinations.
+After choosing a head unit, decide whether to pair a cluster. Choose **None** to explore menus alone, or **Add cluster** to compare RPM, gear and warning displays. The page lists compatible combinations.
 
-<p align="center"><img src="docs/images/cluster.png" width="758" alt="ID5 cluster options including 6WB, G30 Mid, G30 High, M5 and i8"></p>
+<p align="center"><img src="docs/motion/cluster.gif" width="758" alt="ID5 cluster options including 6WB, G30 Mid, G30 High, M5 and i8"></p>
 
 | Head unit or mode | Available clusters | Use case |
 | --- | --- | --- |
@@ -163,23 +180,23 @@ After choosing a head unit, decide whether to pair a cluster. Choose **Skip** to
 
 Availability also depends on your installed environments. CIC High, for example, lists only F-series 6WB and i8 I12. Changing the head unit refreshes the options.
 
-<p align="center"><img src="docs/images/cic.png" width="758" alt="CIC High pairing screen with only F-series 6WB and i8"></p>
+<p align="center"><img src="docs/motion/cic.gif" width="758" alt="CIC High pairing screen with only F-series 6WB and i8"></p>
 
 ## Configure and save
 
 Review the head unit CAFD and cluster settings together. Start with the defaults for your first group, then adjust language, units or features covered by a coding dictionary. Select an earlier step to review your choices. The current environment supplies the fields, so the number of parameters and their values vary by generation.
 
-<p align="center"><img src="docs/images/settings.png" width="758" alt="Setup wizard filtering head unit coding by touchpad while keeping the cluster preview visible"></p>
+<p align="center"><img src="docs/motion/settings.gif" width="758" alt="Setup wizard filtering head unit coding by touchpad while keeping the cluster preview visible"></p>
 
 The confirmation page lists the head unit version, cluster type, coding source and number of changes. The example below keeps the head unit defaults and changes one cluster parameter. Name the combination and create it. It will appear in VM groups.
 
-<p align="center"><img src="docs/images/review.png" width="758" alt="Confirmation page with the group name, selected hardware and configuration changes"></p>
+<p align="center"><img src="docs/motion/review.gif" width="758" alt="Confirmation page with the group name, selected hardware and configuration changes"></p>
 
 ## Firmware sources
 
 Open **Firmware sources** at the top right of the creation page. Choose a local PSdZData installation or select an individual SWFL for each role in the current environment. For a database, locate the directory containing `swe`, then select a matching version for each role. Individual files are useful when you keep only a few packages.
 
-<p align="center"><img src="docs/images/firmware.png" width="758" alt="CIC firmware sources with a database path and two individual file slots"></p>
+<p align="center"><img src="docs/motion/firmware.gif" width="758" alt="CIC database selector and two SWFL file slots"></p>
 
 | Platform | File slots observed | What to check |
 | --- | ---: | --- |
@@ -188,7 +205,7 @@ Open **Firmware sources** at the top right of the creation page. Choose a local 
 | MGU / ID7 | 19 | The full package set required by the environment |
 | MGU22 / ID8 | 6 | The SWFL or SWFK for each row |
 
-<p align="center"><img src="docs/images/mgupack.png" width="758" alt="Six MGU22 file roles with independently selectable sources"></p>
+<p align="center"><img src="docs/motion/mgupack.gif" width="758" alt="Six MGU22 file roles with independently selectable sources"></p>
 
 The selector checks that files exist and contain data, then verifies prefixes, identifiers and specified versions. Some environments share their sources. Changing a version affects future builds that use it. The selector saves local references and the builder may create file links. Keep the originals and exclude linked directories from public repositories. See [file and version requirements](docs/RUNTIME.md#固件与数据库).
 
@@ -196,15 +213,15 @@ The selector checks that files exist and contain data, then verifies prefixes, i
 
 Open **Coding** in the sidebar and select an environment, or choose **Head unit coding** in the cockpit. Start with a common category to find the feature, then switch to the full parameter list. The panel uses the current dictionary to show available choices, original values and editable ranges.
 
-<p align="center"><img src="docs/images/coding.png" width="758" alt="NBT Evo ID5 coding categories and individual parameters"></p>
+<p align="center"><img src="docs/motion/coding.gif" width="758" alt="NBT Evo ID5 coding categories and individual parameters"></p>
 
 **Try a small change with the touchpad.** Search for `ZBE_TOUCH`, confirm that the result belongs to your head unit and record the original value. Change one option, save, restart as required by the environment and compare the menus. Discarding changes before leaving undoes unsaved edits.
 
-<p align="center"><img src="docs/images/search.png" width="758" alt="Search for touchpad coding by the original ZBE_TOUCH field name"></p>
+<p align="center"><img src="docs/motion/search.gif" width="758" alt="Search for touchpad coding by the original ZBE_TOUCH field name"></p>
 
 ID7 and ID8 use separate dictionaries. Our local setup loaded 1,334 definitions for ID5 / ID6, 1,288 for ID7 and 1,258 for ID8. These counts describe the definitions loaded in this test. Writable parameters vary by firmware.
 
-<p align="center"><img src="docs/images/id7.png" width="758" alt="ID7 with its own dictionary and coding controls"></p>
+<p align="center"><img src="docs/motion/id7.gif" width="758" alt="ID7 with its own dictionary and coding controls"></p>
 
 ### Locate files for E-Sys
 
@@ -214,13 +231,15 @@ For a missing definition, check the database root, the `CAF` working directory a
 
 ## Cockpit
 
-The displays sit above driving inputs, body controls and diagnostics. In the XM environment, **Pin displays** keeps the cluster and center screen in view while you scroll. Turn it off to give long lists more vertical space.
+The ID5 cockpit keeps the cluster and head unit together above the driving controls, rotary controller and parking panel. Compare the drive mode and RPM on the left with the menu response on the right.
 
-<p align="center"><img src="docs/images/cockpit.png" width="758" alt="XM cockpit showing the sidebar, dual displays, vehicle inputs and controls"></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4"><img src="docs/motion/workbench.gif" width="100%" alt="ID5 with driving controls, iDrive and the G30 High cluster"></a></p>
+
+[Watch the full ID5 cockpit · MP4](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4) · [XM dual-screen cockpit](docs/images/cockpit-xm.png)
 
 **Start with manual input.** Disconnect BetterCAN, set speed to 0 and note the gear and RPM. Drag the speed slider and watch the cluster value change. Use your starting values to check that the controls return to their previous state after disconnecting the game.
 
-<p align="center"><img src="docs/images/controls.png" width="758" alt="XM manual driving inputs with speed and RPM sliders and gear selection"></p>
+<p align="center"><img src="docs/motion/controls.gif" width="410" alt="Speed and RPM inputs during the ID5 recording"></p>
 
 ## Connect BeamNG
 
@@ -302,6 +321,12 @@ On Windows, a paired cluster can read complete frames directly from the existing
 The XM diagnostics panel can pause one virtual input at a time. If speed is stuck, check whether speed signal `1A1` is paused and whether its receive counter increases. Restore all signals after testing so an earlier injected fault cannot be mistaken for lost game telemetry.
 
 <p align="center"><img src="docs/images/signals.png" width="758" alt="Signal diagnostics for speed, RPM, lights and receive counters"></p>
+
+### RAM audio on ID8
+
+On G60 and XM setups, the Receiver Audio Module (RAM) is the audio component. The compatible runtime mixes feedback events from the head unit and instrument cluster. The [XM audio adapter](src/idrive_link/xm_console.py) reads local stereo samples for indicator ticks and front and rear parking tones. This is a functional audio simulation. The electrical amplifier output stage is outside its scope.
+
+**Local mixer check.** With the same touch and indicator inputs, changing volume from 60% to 30% cut the PCM signal level roughly in half. Mute produced zero samples at the output. This test measured the digital mix only. The sound bank is separate and the recordings are silent.
 
 Radio and media support depend on the environment. When testing audio, record the source selected on the center display, the VM output and what you hear on the host separately. A station change confirms the UI reacted. Verify sound on the current playback device as well.
 

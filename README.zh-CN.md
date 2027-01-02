@@ -2,34 +2,44 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
 
-<p align="center">在电脑上联动 BMW 车机与原厂仪表，支持手动控制和 BeamNG 实时遥测。</p>
+<p align="center"><strong>车机主机 &nbsp;·&nbsp; 原厂仪表 &nbsp;·&nbsp; RAM 功放</strong><br>在电脑上体验 BMW iDrive，用手动控制或 BeamNG 实时遥测驱动车辆信号。</p>
 
-<p align="center"><img src="docs/images/cockpit-xm.png" width="100%" alt="BMW XM 双屏驾驶舱，显示原厂仪表、泊车界面、方向盘按键和驾驶输入"><br>
-<sub>BMW XM G09 &nbsp; · &nbsp; MGU22 &nbsp; · &nbsp; iDrive 8 &nbsp; / &nbsp; 双屏驾驶舱</sub></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4"><img src="docs/motion/cockpit.gif" width="100%" alt="ID5 菜单响应旋钮操作，G30 High 仪表从舒适切换到运动模式"></a><br>
+<sub>BMW X5 F15 &nbsp; · &nbsp; NBT Evo ID5 &nbsp; + &nbsp; G30 High &nbsp; · &nbsp; COMFORT → SPORT</sub></p>
+
+**原速实录**　[ID5 + G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4)　·　[CIC High + 6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/cic-6wb.mp4)　·　[完整驾驶舱](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4)　**MP4**
 
 <p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">下载</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">模拟器图集</a> &nbsp;·&nbsp; <a href="#快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#模拟了哪些硬件">模拟硬件</a> &nbsp;·&nbsp; <a href="#连接-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#参考项目与致谢">致谢</a></p>
+
+### 驾驶舱三大件
+
+| 车机主机 · HU | 原厂仪表 · KOMBI | 接收音频模块 · RAM 功放 |
+| --- | --- | --- |
+| 转动 iDrive 旋钮，在中控屏切换菜单。 | 改变车速、挡位和驾驶模式，观察指针、数字车速和仪表布局的变化。 | 在支持的 ID8 环境里，使用本地音源混合触控反馈、转向灯声和泊车提示音。 |
 
 ### 社区版范围
 
 保留 BMWEmu Web 驾驶舱、虚拟机组、手动驾驶控制和 BeamNG 输入。移除手动故障注入、前排副驾车门、占座和安全带输入，其余座位沿用原来的位置。G 系仪表客户端保留导航文字、媒体和行车数据，去掉额外的画中画视频流。固件自身仍可能产生原厂警告。
 
-上图在已有的 Windows 整合环境中拍摄。下载包包含整合源码和桌面工具，引擎、已准备的运行环境文件、固件及数据库需要另行准备。图集展示不同本机环境下的实测画面。
+实录来自本机 Windows 环境。两段双屏演示由脚本输入车速、转速和旋钮信号。GIF 为减小体积做了抽帧，静音 MP4 保留操作的实际时长。三大件的支持情况随平台变化，首屏 ID5 展示主机和仪表联动，RAM 示例对应 ID8。
+
+下载包包含桌面工具和集成代码。引擎、兼容运行环境、固件、数据库和音源均需另行准备。
 
 ## 车机实测画面
 
-从 CCC 的十字菜单到 iDrive X 的主屏，下面八张图都由模拟器直接输出。点击任一画面查看原始分辨率。
+从 CCC 十字菜单、CIC 列表到 iDrive 卡片，CIC、ID5 和 ID6 展示实际切换过程。点击各预览可查看原始分辨率的静态截图。
 
 <table>
   <tr>
     <td width="50%" align="center"><a href="docs/images/screen-ccc.png"><img src="docs/images/screen-ccc.png" width="100%" alt="CCC 模拟器实测 · 经典十字菜单"></a><br><strong>CCC</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-cic.png"><img src="docs/images/screen-cic.png" width="100%" alt="CIC High 模拟器实测 · 纵向主菜单"></a><br><strong>CIC High</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-cic.png"><img src="docs/motion/cic-high.gif" width="100%" alt="CIC High 模拟器实测 · 纵向主菜单"></a><br><strong>CIC High</strong></td>
   </tr>
   <tr>
     <td width="50%" align="center"><a href="docs/images/screen-id4.png"><img src="docs/images/screen-id4.png" width="100%" alt="NBT Evo · ID4 模拟器实测 · 多媒体与导航"></a><br><strong>NBT Evo · ID4</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-id5-f15.png"><img src="docs/images/screen-id5-f15.png" width="100%" alt="NBT Evo · ID5 模拟器实测 · 横向图标菜单"></a><br><strong>NBT Evo · ID5</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-id5-f15.png"><img src="docs/motion/id5.gif" width="100%" alt="NBT Evo · ID5 模拟器实测 · 横向图标菜单"></a><br><strong>NBT Evo · ID5</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-id6.png"><img src="docs/images/screen-id6.png" width="100%" alt="NBT Evo · ID6 模拟器实测 · 媒体、地图与车辆卡片"></a><br><strong>NBT Evo · ID6</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-id6.png"><img src="docs/motion/id6.gif" width="100%" alt="NBT Evo · ID6 模拟器实测 · 媒体、地图与车辆卡片"></a><br><strong>NBT Evo · ID6</strong></td>
     <td width="50%" align="center"><a href="docs/images/screen-id7.png"><img src="docs/images/screen-id7.png" width="100%" alt="MGU · ID7 模拟器实测 · 导航与通信卡片"></a><br><strong>MGU · ID7</strong></td>
   </tr>
   <tr>
@@ -42,7 +52,7 @@
 
 ## 模拟了哪些硬件
 
-BMWEmu 把车机、仪表和车辆信号接到同一个虚拟驾驶舱。不同世代的实现深度不同，有的运行原厂系统和固件，有的只模拟应用需要的接口。下表描述接入完整运行环境后的能力。
+在完整运行环境里，主机处理菜单，仪表显示车辆数据，支持的 ID8 平台把声音事件交给虚拟 RAM。部分模块直接运行原厂软件，其他模块模拟客体系统需要的接口。
 
 | 模块 | 覆盖的硬件或平台 | 实际模拟范围 |
 | --- | --- | --- |
@@ -54,6 +64,7 @@ BMWEmu 把车机、仪表和车辆信号接到同一个虚拟驾驶舱。不同�
 | iDrive X | G70、NA5 | 使用 x86-64 虚拟环境运行 Android 车机界面和车型控制服务 |
 | F 系与 i8 仪表 | 6WB、i8 I12 | 运行仪表固件，连接功能处理器、图形处理器和车辆输入 |
 | G 系仪表 | G30 Mid、G30 High、M5 F90 | 联动仪表功能端和图形端，传入挡位、速度与车身状态，读取原厂画面 |
+| RAM 功放 · 接收音频模块 | ID8 · G60 / XM | 虚拟混音器响应主机和仪表事件，支持音量、静音和双声道播放，读取本地 24 kHz PCM 音源。 |
 | 显示与操控 | CID 中控、KOMBI 仪表、HUD、iDrive 控制器 | 按环境提供独立画面源，接收旋转、按压、方向键、触控板和方向盘按键 |
 | 车辆与外设 | CAN、MOST、车载以太网、GPS、PDC | 在本机交换虚拟信号，模拟点火、灯光、开闭件、胎压和泊车距离 |
 
@@ -116,9 +127,11 @@ python -X utf8 BMWEmu.py --start
 
 每一行保存一套配置。比如，分别创建「ID5 · 默认」和「ID5 · 触控板开启」，就能反复对比同一版本下的编码差异。列表显示车机和仪表缩略图、分辨率与语言，启动后进入驾驶舱。
 
-<p align="center"><img src="docs/images/library.png" width="758" alt="虚拟机组列表，左侧为桌面导航，右侧为配置及启动操作"></p>
+<p align="center"><img src="docs/motion/library.gif" width="758" alt="虚拟机组列表，左侧为桌面导航，右侧为配置及启动操作"></p>
 
 返回列表时，当前组显示「停止」。切换另一组前先结束当前会话。
+
+左下角的语言选择器控制网页界面，列表里的「语言」一栏显示各组的车机语言。切换网页语言会保留已有编码和自定义组名。
 
 ## 选择车机与版本
 
@@ -126,11 +139,11 @@ python -X utf8 BMWEmu.py --start
 
 从左侧「新建虚拟机」选择车机世代。只测试仪表时，直接选择「仅仪表」。
 
-<p align="center"><img src="docs/images/families.png" width="758" alt="车机世代卡片，使用各自系统的界面预览辨认版本"></p>
+<p align="center"><img src="docs/motion/families.gif" width="758" alt="车机世代卡片，使用各自系统的界面预览辨认版本"></p>
 
 以 NBT Evo 为例，ID4 保留纵向菜单，ID5 用整排图标，ID6 的主屏由信息卡片组成。三个版本各占一个入口。已有环境即便使用不同底盘配置，创建页也只显示一个 ID5。
 
-<p align="center"><img src="docs/images/versions.png" width="758" alt="NBT Evo 系统版本选择，同屏展示 ID4、ID5、ID6"></p>
+<p align="center"><img src="docs/motion/versions.gif" width="758" alt="NBT Evo 系统版本选择，同屏展示 ID4、ID5、ID6"></p>
 
 预览下方标出屏幕尺寸及像素。分辨率属于虚拟设备，浏览器缩放只影响显示比例。做 UI 对照时尽量固定同一组分辨率与语言，再改变单个编码项。
 
@@ -138,20 +151,24 @@ python -X utf8 BMWEmu.py --start
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-6wb.png"><img src="docs/images/screen-6wb.png" width="100%" alt="F 系 6WB 模拟器实测 · 双圆表盘"></a><br><strong>F 系 6WB</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-i8.png"><img src="docs/images/screen-i8.png" width="100%" alt="i8 I12 模拟器实测 · 混动仪表"></a><br><strong>i8 I12</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-6wb.png"><img src="docs/motion/6wb.gif" width="100%" alt="F 系 6WB 模拟器实测 · 双圆表盘"></a><br><strong>F 系 6WB</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-i8.png"><img src="docs/motion/i8.gif" width="100%" alt="i8 I12 模拟器实测 · 混动仪表"></a><br><strong>i8 I12</strong></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/screen-g30-mid.png"><img src="docs/images/screen-g30-mid.png" width="100%" alt="G30 Mid 模拟器实测 · 中配仪表"></a><br><strong>G30 Mid</strong></td>
-    <td width="50%" align="center"><a href="docs/images/screen-g30-high.png"><img src="docs/images/screen-g30-high.png" width="100%" alt="G30 High 模拟器实测 · 高配仪表"></a><br><strong>G30 High</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-g30-mid.png"><img src="docs/motion/g30-mid.gif" width="100%" alt="G30 Mid 模拟器实测 · 中配仪表"></a><br><strong>G30 Mid</strong></td>
+    <td width="50%" align="center"><a href="docs/images/screen-g30-high.png"><img src="docs/motion/g30-high.gif" width="100%" alt="G30 High 模拟器实测 · 高配仪表"></a><br><strong>G30 High</strong></td>
   </tr>
 </table>
+
+<p align="center"><a href="docs/images/screen-m5.png"><img src="docs/motion/m5.gif" width="50%" alt="M5 F90 仪表台架加速实录"></a><br><strong>M5 F90</strong></p>
+
+**原厂仪表实录 · MP4**　[6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/6wb.mp4) · [G30 Mid](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/g30-mid.mp4) · [G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/g30-high.mp4)
 
 [查看 M5 F90 及全部五款原厂仪表大图](docs/GALLERY.md#原厂仪表)
 
 选好车机后再决定是否加入仪表。只想看菜单就选「不添加」，需要对照转速、挡位或告警就选「添加仪表盘」。支持的组合直接显示在当前页。
 
-<p align="center"><img src="docs/images/cluster.png" width="758" alt="ID5 的联动仪表选择，包含 6WB、G30 Mid、G30 High、M5 和 i8"></p>
+<p align="center"><img src="docs/motion/cluster.gif" width="758" alt="ID5 的联动仪表选择，包含 6WB、G30 Mid、G30 High、M5 和 i8"></p>
 
 | 车机或模式 | 可选仪表 | 使用场景 |
 | --- | --- | --- |
@@ -163,23 +180,23 @@ python -X utf8 BMWEmu.py --start
 
 可用入口取决于本机已有的环境。以 CIC High 为例，选择页只保留 F 系 6WB 和 i8 I12，切换主机后会重新筛选。
 
-<p align="center"><img src="docs/images/cic.png" width="758" alt="CIC High 搭配选择，只显示 F 系 6WB 和 i8"></p>
+<p align="center"><img src="docs/motion/cic.gif" width="758" alt="CIC High 搭配选择，只显示 F 系 6WB 和 i8"></p>
 
 ## 配置与保存
 
 在同一页核对车机 CAFD 和仪表设置。初次建组可保留默认值，再逐项调整语言、单位或有对应字典的功能。切换上方步骤可以回看之前的选择。配置项来自当前环境，换代后字段数量和可选值会变化。
 
-<p align="center"><img src="docs/images/settings.png" width="758" alt="导览内按触控板筛选车机编码，同时保留仪表预览"></p>
+<p align="center"><img src="docs/motion/settings.gif" width="758" alt="导览内按触控板筛选车机编码，同时保留仪表预览"></p>
 
 确认页将车机版本、仪表类型、编码来源和修改数量集中列出。下图的例子保留车机默认配置，只自定义一项仪表参数。给组合命名后再创建，返回虚拟机组即可找到它。
 
-<p align="center"><img src="docs/images/review.png" width="758" alt="确认创建页显示虚拟机组名、所选硬件和配置差异"></p>
+<p align="center"><img src="docs/motion/review.gif" width="758" alt="确认创建页显示虚拟机组名、所选硬件和配置差异"></p>
 
 ## 固件来源
 
 通过新建页右上角的「固件来源」选择本机 PSdZData，或者为当前环境的每个角色单独选 SWFL。使用数据库时先定位含 `swe` 的数据目录，再在各角色下选择匹配版本。单文件方式适合仅保留手上已有的少数包。
 
-<p align="center"><img src="docs/images/firmware.png" width="758" alt="CIC 固件来源，数据库路径和两个单文件槽位"></p>
+<p align="center"><img src="docs/motion/firmware.gif" width="758" alt="CIC 固件来源，数据库选择器和两个单文件槽位"></p>
 
 | 类型 | 本次检查到的文件槽位 | 选择时核对 |
 | --- | ---: | --- |
@@ -188,7 +205,7 @@ python -X utf8 BMWEmu.py --start
 | MGU / ID7 | 19 | 当前环境要求的整组软件包 |
 | MGU22 / ID8 | 6 | 每一行对应的 SWFL 或 SWFK |
 
-<p align="center"><img src="docs/images/mgupack.png" width="758" alt="MGU22 的六个文件角色，每行独立指定来源"></p>
+<p align="center"><img src="docs/motion/mgupack.gif" width="758" alt="MGU22 的六个文件角色，每行独立指定来源"></p>
 
 选择器检查文件是否存在、是否为空、前缀、编号和指定的版本。部分环境共用同一组来源，切换版本会影响同类环境的后续构建。保存的是本机引用，构建器可能创建文件链接。请保留原始文件，勿将链接目录同步到公开仓库。详见[文件与版本约束](docs/RUNTIME.md#固件与数据库)。
 
@@ -196,15 +213,15 @@ python -X utf8 BMWEmu.py --start
 
 从侧栏「编码」进入目标环境，或者从驾驶舱打开「车机编码」。先用常用分组找到对应功能，再切换到完整参数。面板会根据当前字典提供枚举、原值及可编辑范围。
 
-<p align="center"><img src="docs/images/coding.png" width="758" alt="NBT Evo ID5 编码，常用类别与具体参数"></p>
+<p align="center"><img src="docs/motion/coding.gif" width="758" alt="NBT Evo ID5 编码，常用类别与具体参数"></p>
 
 **用触控板做一次最小对照。** 在搜索框键入 `ZBE_TOUCH`，确认结果属于当前车机，记录原选项。一次只改一项，保存后按该环境要求重新启动，比较菜单变化。离开前选择放弃可以撤销尚未保存的编辑。
 
-<p align="center"><img src="docs/images/search.png" width="758" alt="按原始字段名 ZBE_TOUCH 查找触控板相关编码"></p>
+<p align="center"><img src="docs/motion/search.gif" width="758" alt="按原始字段名 ZBE_TOUCH 查找触控板相关编码"></p>
 
 ID7 和 ID8 使用各自的字典。此次本地环境的 ID5 / ID6 读到 1,334 项、ID7 读到 1,288 项、ID8 读到 1,258 项。这些数字表示本次加载的定义数量，不能据此推断每个固件都能写入相同参数。
 
-<p align="center"><img src="docs/images/id7.png" width="758" alt="ID7 的独立字典与编码控件"></p>
+<p align="center"><img src="docs/motion/id7.gif" width="758" alt="ID7 的独立字典与编码控件"></p>
 
 ### 在 E-Sys 定位文件
 
@@ -214,13 +231,15 @@ ID7 和 ID8 使用各自的字典。此次本地环境的 ID5 / ID6 读到 1,334
 
 ## 驾驶舱
 
-双屏留在上方，常用驾驶输入、车身控制和诊断放在下方。在 XM 环境里，「画面悬浮」可使仪表和中控在向下滚动时保持可见。查看长列表时关闭悬浮，就能把可用高度交给当前面板。
+ID5 驾驶舱上方并排显示仪表和主机，下方放置驾驶输入、旋钮和泊车面板。观察左侧驾驶模式和转速变化，同时查看右侧菜单的响应。
 
-<p align="center"><img src="docs/images/cockpit.png" width="758" alt="XM 驾驶舱全景，左侧导航、双屏、车身输入与控制区"></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4"><img src="docs/motion/workbench.gif" width="100%" alt="ID5 驾驶输入、iDrive 控制器与 G30 High 仪表联动"></a></p>
+
+[观看 ID5 完整驾驶舱实录 · MP4](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4) · [XM 双屏驾驶舱](docs/images/cockpit-xm.png)
 
 **先试一次手动输入。** 断开 BetterCAN，将速度设为 0，记下挡位和转速。拖动速度滑杆，观察仪表数字是否同步变化。稍后断开游戏时，用这组初始值检查恢复结果。
 
-<p align="center"><img src="docs/images/controls.png" width="758" alt="XM 常用驾驶输入，车速和转速滑杆与挡位控制"></p>
+<p align="center"><img src="docs/motion/controls.gif" width="410" alt="ID5 演示时的车速和转速输入"></p>
 
 ## 连接 BeamNG
 
@@ -302,6 +321,12 @@ Windows 上的联动仪表可以从已有 K6 共享内存直接读取完整帧�
 XM 的信号诊断可以临时暂停一路虚拟输入。比如车速不动时，检查车速 `1A1` 是否被暂停，再观察接收计数是否增加。检查结束后恢复全部信号，避免把上一次故障注入误认为游戏断流。
 
 <p align="center"><img src="docs/images/signals.png" width="758" alt="信号诊断页，车速、转速、灯光与各路接收计数"></p>
+
+### ID8 的 RAM 功放
+
+在 G60 和 XM 环境里，RAM（Receiver Audio Module）负责音频。兼容运行环境会混合来自车机和仪表的反馈事件。[XM 音频适配器](src/idrive_link/xm_console.py) 从本地双声道音源读取转向灯声和前后泊车提示音。这里模拟音频处理功能，范围不含功放的电气输出级。
+
+**本地混音测试。** 使用相同的触控和转向灯输入，把音量从 60% 调至 30%，PCM 信号电平约减半。静音后所有输出采样值归零。测试测量数字混音结果，未验证扬声器实听。原厂音源单独准备，演示视频保持静音。
 
 收音机和媒体由各自环境提供。测试音频时分别记录中控选中的音源、虚拟机输出和本机播放结果。切台成功只能证明界面响应，是否出声仍需检查当前设备。
 
