@@ -39,7 +39,7 @@ jobs:
           else
             python -B -X utf8 tools/build_desktop.py --engine .engine-test --gui-test
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: BMWEmu-${{ matrix.runner }}
           path: dist/BMWEmu-*
