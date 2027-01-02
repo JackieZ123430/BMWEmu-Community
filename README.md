@@ -1,6 +1,6 @@
 <h1 align="center"><a name="bmwemu"></a><img src="docs/images/wordmark.png" alt="BMWEmu"></h1>
 
-<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><a href="https://jackiez123430.github.io/BMWEmu-Community/">Website &amp; demos</a> &nbsp;·&nbsp; <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center"><strong>Head unit &nbsp;·&nbsp; Instrument cluster &nbsp;·&nbsp; RAM audio</strong><br>Explore BMW iDrive on your desktop with manual controls or live BeamNG telemetry.</p>
 

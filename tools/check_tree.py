@@ -33,6 +33,7 @@ for name in names:
             errors.append('Invalid recording format: ' + name)
         continue
     if path.suffix not in allowed and name not in {'.gitignore', '.gitattributes', 'LICENSE', 'NOTICE',
+            'docs/index.html', 'docs/.nojekyll',
             'licenses/IDEmu-NOTICE', 'licenses/IDEmu-LICENSE', 'licenses/HMIEmu-NOTICE', 'licenses/HMIEmu-LICENSE'}:
         errors.append(name)
         continue
@@ -41,11 +42,13 @@ for name in names:
         compile(text, name, 'exec')
     if re.search(r'(?i)\b[A-Z]:[\\/]Users[\\/]|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}',text):
         errors.append('Private data in ' + name)
-    if path.suffix == '.md':
+    if path.suffix in {'.md', '.html'}:
         for url in re.findall(r'(?:\]\(|src="|href=")([^")\s]+)', text):
             if url.startswith(video_url):
                 if 'docs/video/' + url[len(video_url):] not in files:
                     errors.append(f'{name} -> {url}')
+                continue
+            if path.suffix == '.html' and (url in ('?lang=zh', '?lang=en') or url.startswith('data:image/svg+xml,')):
                 continue
             if url.startswith(('http://', 'https://', '#')):
                 continue
@@ -62,7 +65,8 @@ def readme_signature(filename):
     doc = (root / filename).read_text(encoding='utf-8')
     links = re.findall(r'(?:\]\(|href="|src=")([^")\s]+)', doc)
     headings = re.findall(r'^(#{2,}) (.+)$', doc, re.M)
-    anchors = {'#bmwemu': 'top'}
+    site = 'https://jackiez123430.github.io/BMWEmu-Community/'
+    anchors = {'#bmwemu': 'top', site + '?lang=zh': site}
     for index, (_, label) in enumerate(headings):
         slug = re.sub(r'[^\w -]', '', label.lower()).replace(' ', '-')
         anchors['#' + slug] = str(index)

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>BMWEmu · BMW iDrive and instrument cluster simulator</title>
+  <meta name="description" content="Watch CIC and iDrive 5 run alongside BMW instrument clusters. Explore the hardware, connect BeamNG.drive with BetterCAN and download the desktop launcher.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BMWEmu · BMW iDrive on your desktop">
+  <meta property="og:description" content="Compare the 6WB and G30 instrument clusters in motion. Watch the cockpit recordings and get the launcher for Windows, macOS or Linux.">
+  <meta property="og:url" content="https://jackiez123430.github.io/BMWEmu-Community/">
+  <meta property="og:image" content="https://repository-images.githubusercontent.com/1520503291/c6470daf-3b74-4bda-9d3d-4ca592666d5e">
+  <meta property="og:image:alt" content="BMWEmu running CIC with a 6WB cluster and iDrive 5 with a G30 cluster">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23080b10' rx='8'/%3E%3Cpath d='M12 10H19L10 30H3Z' fill='%236bc5ff'/%3E%3Cpath d='M21 10H28L19 30H12Z' fill='%231b6df4'/%3E%3Cpath d='M30 10H37L28 30H21Z' fill='%23f63849'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="overview">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l15-9z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.6 22.1c.56.1.77-.25.77-.54v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.02-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.75 2.66 1.25 3.31.96.1-.74.4-1.24.72-1.52-2.52-.28-5.16-1.25-5.16-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .96-.31 3.12 1.15a10.72 10.72 0 0 1 5.67 0c2.16-1.46 3.11-1.15 3.11-1.15.62 1.56.23 2.71.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.36-2.66 5.31-5.18 5.59.4.35.76 1.04.76 2.1v3.1c0 .29.21.65.78.54A11.35 11.35 0 0 0 12 .9z"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 21h10m-5-3v3"/></symbol>
+    <symbol id="gauge" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 16 0ZM12 14l5-6"/><circle cx="12" cy="14" r="1.2"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 3.7 10 2.5V11H1zm10.5-1.4L23 .8V11H11.5ZM1 12.5h9V21L1 19.8zm10.5 0H23v10.2l-11.5-1.5z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.2 12.7a5.2 5.2 0 0 1 2.6-4.5 5.6 5.6 0 0 0-4.4-2.4c-1.8-.1-3.1 1-4 1s-2.3-1-3.8-.9C5 6 2.2 8.1 2.2 12.3s2.2 7.8 3.7 9.5c1 1.2 2.2 1.6 3.6 1 2.2-1 3-1 5.1-.1 1.6.7 2.7.3 3.9-1.1a15 15 0 0 0 2.6-4.4 5.2 5.2 0 0 1-3.9-4.5M16.6.5c-2.4.1-5.2 2.4-4.9 5.2C14.4 5.9 16.8 3 16.6.5"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="1.5" y="3.5" width="21" height="17" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><span class="stripes" aria-hidden="true"></span>BMWEmu</a>
+      <nav aria-label="Primary">
+        <a href="#overview" class="current" data-zh="概览">Overview</a>
+        <a href="#hardware" data-zh="模拟硬件">Hardware</a>
+        <a href="#downloads" data-zh="下载">Downloads</a>
+      </nav>
+      <div class="utilities">
+        <a id="lang" href="?lang=zh" hreflang="zh-CN"><svg><use href="#globe"/></svg><span lang="zh-CN">中文</span></a>
+        <a class="github" href="https://github.com/JackieZ123430/BMWEmu-Community" aria-label="GitHub"><svg><use href="#git"/></svg><span>GitHub</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="intro">
+          <a class="release" href="https://github.com/JackieZ123430/BMWEmu-Community/releases/tag/v0.1.1"><span>v0.1.1</span><b data-zh="社区版">Community edition</b><svg><use href="#arrow"/></svg></a>
+          <h1 id="headline"><span data-zh="在电脑上体验">BMW iDrive</span> <span data-zh="BMW iDrive">on your desktop</span><i>.</i></h1>
+          <p data-zh="让原厂仪表和车机一起运行。手动切换驾驶模式，或接入 BeamNG.drive 的实时遥测。">Run the head unit and instrument cluster side by side. Switch driving modes by hand or feed in live telemetry from BeamNG.drive.</p>
+          <div class="actions">
+            <a class="btn primary" href="#downloads"><svg><use href="#down"/></svg><span data-zh="下载 BMWEmu">Download BMWEmu</span></a>
+            <a class="btn secondary" data-guide href="https://github.com/JackieZ123430/BMWEmu-Community#quick-start"><span data-zh="快速开始">Quick start</span><svg><use href="#ext"/></svg></a>
+          </div>
+        </div>
+        <figure class="stage">
+          <div class="frame">
+            <div class="screens">
+              <video id="demo" muted loop playsinline preload="metadata" aria-label="G30 High and NBT Evo ID5" src="video/id5-g30-high.mp4"></video>
+              <canvas width="746" height="562" aria-hidden="true"></canvas>
+              <div class="stills"><img src="images/screen-g30-high.png" alt="G30 High"><img src="images/screen-id5-f15.png" alt="NBT Evo ID5"></div>
+              <button type="button" id="toggle" aria-label="Play demo">
+                <svg><use href="#play"/></svg>
+              </button>
+              <div class="timeline"><span></span></div>
+            </div>
+          </div>
+          <figcaption>
+            <div class="pairs" role="group" aria-label="Screen pair">
+              <button type="button" data-pair="0" aria-pressed="true">ID5 <span>+</span> G30 High</button>
+              <button type="button" data-pair="1" aria-pressed="false">CIC <span>+</span> 6WB</button>
+            </div>
+            <button class="full" type="button"><svg><use href="#expand"/></svg><span data-zh="完整驾驶舱">Full cockpit</span></button>
+          </figcaption>
+          <p class="note" data-zh="Windows 模拟器实录 · 车速、转速与旋钮信号由脚本输入">Recorded on Windows with scripted speed, RPM and controller inputs.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section" id="hardware" aria-labelledby="hw-title">
+      <div class="eyebrow" data-zh="硬件一览">Hardware explorer</div>
+      <h2 id="hw-title" data-zh="驾驶舱三大件">Inside the cockpit</h2>
+      <div class="explorer">
+        <div class="modules">
+          <button type="button" data-module="0" aria-pressed="true"><svg><use href="#monitor"/></svg><span data-zh="车机主机">Head unit</span><small>HU</small></button>
+          <button type="button" data-module="1" aria-pressed="false"><svg><use href="#gauge"/></svg><span data-zh="原厂仪表">Instrument cluster</span><small>KOMBI</small></button>
+          <button type="button" data-module="2" aria-pressed="false"><svg><use href="#waves"/></svg><span data-zh="音频与功放">Audio module</span><small>RAM</small></button>
+        </div>
+        <div class="sample">
+          <div id="variants" role="group" aria-label="Models"></div>
+          <a class="screen" href="images/screen-id6.png" target="_blank" rel="noopener"><img loading="lazy" src="images/screen-id6.png" alt="NBT Evo ID6"><svg><use href="#expand"/></svg></a>
+        </div>
+        <div class="about" aria-live="polite">
+          <h3 id="model">NBT Evo · ID6</h3>
+          <p id="detail">Map, media and vehicle information share a tiled home screen.</p>
+        </div>
+      </div>
+      <a class="text-link" data-hardware href="https://github.com/JackieZ123430/BMWEmu-Community#emulated-hardware"><span data-zh="查看平台与硬件兼容性">See hardware compatibility</span><svg><use href="#ext"/></svg></a>
+    </section>
+    <section class="downloads section" id="downloads" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="eyebrow" data-zh="社区版 · v0.1.1">Community edition · v0.1.1</div>
+        <h2 id="dl-title" data-zh="下载桌面启动器">Get the desktop launcher</h2>
+        <p class="lead" data-zh="启动器自带 Python。无需固件即可自检或监听 BetterCAN 报文。运行车机需自备兼容的引擎、固件和数据。">Python is included. Run a self-test or monitor BetterCAN without firmware. To start a head unit, supply your own compatible engine, firmware and data.</p>
+        <div class="builds">
+          <article><h3><svg><use href="#windows"/></svg>Windows</h3>
+            <p data-zh="完整双屏驾驶舱需要另装 Windows 运行环境。">The dual-screen cockpit shown above requires a separate full Windows runtime.</p>
+            <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/BMWEmu-0.1.1-Windows-x64.zip">Windows x64 <small>ZIP · 43.4 MB</small><svg><use href="#down"/></svg></a>
+          </article>
+          <article><h3><svg><use href="#apple"/></svg>macOS</h3>
+            <p data-zh="车机需要匹配的引擎和渲染器，支持范围取决于处理器。">Head unit support depends on your processor, engine and renderer.</p>
+            <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/BMWEmu-0.1.1-macOS-arm64.zip">Apple Silicon <small>ZIP · 42.6 MB</small><svg><use href="#down"/></svg></a>
+            <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/BMWEmu-0.1.1-macOS-x64.zip">Intel x64 <small>ZIP · 42.3 MB</small><svg><use href="#down"/></svg></a>
+          </article>
+          <article><h3><svg><use href="#terminal"/></svg>Linux</h3>
+            <p data-zh="启动器需要图形桌面。NBT Evo 还需匹配的 QEMU 和 GL 宿主程序。">Use a graphical desktop. NBT Evo requires matching QEMU and GL host builds.</p>
+            <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/BMWEmu-0.1.1-Linux-x64.tar.gz">Linux x64 <small>TAR.GZ · 50.0 MB</small><svg><use href="#down"/></svg></a>
+            <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/BMWEmu-0.1.1-Linux-arm64.tar.gz">Linux arm64 <small>TAR.GZ · 46.2 MB</small><svg><use href="#down"/></svg></a>
+          </article>
+        </div>
+        <div class="resources">
+          <a data-guide href="https://github.com/JackieZ123430/BMWEmu-Community#quick-start" data-zh="安装指南">Setup guide</a>
+          <a data-beam href="https://github.com/JackieZ123430/BMWEmu-Community#connect-beamng" data-zh="连接 BeamNG">Connect BeamNG</a>
+          <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/download/v0.1.1/SHA256SUMS.txt" data-zh="SHA-256 校验">SHA-256 checksums</a>
+          <a href="https://github.com/JackieZ123430/BMWEmu-Community/releases" data-zh="全部版本">All releases</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><span class="stripes" aria-hidden="true"></span>BMWEmu</a>
+    <p data-zh="基于 IDEmu 和 HMIEmu 的独立非商业研究项目，与 BMW AG 及 BeamNG 无官方关联。">Independent noncommercial research based on IDEmu and HMIEmu. Unaffiliated with BMW AG or BeamNG.</p>
+    <div><a href="https://github.com/JackieZ123430/BMWEmu-Community/blob/main/LICENSE" data-zh="许可">License</a><a href="https://github.com/JackieZ123430/BMWEmu-Community/blob/main/NOTICE" data-zh="声明">Notices</a></div>
+  </footer>
+  <dialog aria-labelledby="cinema-title">
+    <div class="dialog-head"><h3 id="cinema-title" data-zh="完整驾驶舱 · ID5 和 G30 High">Full cockpit · ID5 and G30 High</h3><button type="button" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <video id="cockpit" controls muted playsinline preload="none" src="video/full.mp4"></video>
+    <a href="video/full.mp4" class="text-link" data-zh="打开原始 MP4">Open original MP4</a>
+  </dialog>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <h1 align="center"><a name="bmwemu"></a><img src="docs/images/wordmark.png" alt="BMWEmu"></h1>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
+<p align="center"><a href="https://jackiez123430.github.io/BMWEmu-Community/?lang=zh">官网与实录</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
 
 <p align="center"><strong>车机主机 &nbsp;·&nbsp; 原厂仪表 &nbsp;·&nbsp; RAM 功放</strong><br>在电脑上体验 BMW iDrive，用手动控制或 BeamNG 实时遥测驱动车辆信号。</p>
 
