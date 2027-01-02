@@ -47,7 +47,7 @@ def sources(dest):
     paths = subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().strip('\0').split('\0')
     for rel in paths:
         if rel.startswith(('desktop/','src/','tests/','docs/','licenses/')) or rel in (
-                'BMWEmu.py','README.md','README.zh-CN.md','LICENSE','NOTICE','CHANGELOG.md',
+                'BMWEmu.py','README.md','README.zh-CN.md','LICENSE','NOTICE','CITATION.cff','CHANGELOG.md',
                 'SECURITY.md','CONTRIBUTING.md','tools/check_tree.py','tools/test_native.py'):
             dst = dest / rel
             dst.parent.mkdir(parents=True, exist_ok=True)

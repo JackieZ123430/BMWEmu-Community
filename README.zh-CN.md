@@ -9,7 +9,8 @@
 
 **原速实录**　[ID5 + G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4)　·　[CIC High + 6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/cic-6wb.mp4)　·　[完整驾驶舱](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4)　**MP4**
 
-<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">下载</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">模拟器图集</a> &nbsp;·&nbsp; <a href="#快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#模拟了哪些硬件">模拟硬件</a> &nbsp;·&nbsp; <a href="#连接-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#参考项目与致谢">致谢</a></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">下载</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">模拟器图集</a> &nbsp;·&nbsp; <a href="#快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#模拟了哪些硬件">模拟硬件</a> &nbsp;·&nbsp; <a href="#连接-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#参考项目与致谢">致谢</a><br>
+<a href="https://github.com/JackieZ123430/BMWEmu-Community/wiki">技术文档</a> &nbsp;·&nbsp; <a href="https://github.com/JackieZ123430/BMWEmu-Community/discussions">讨论区</a> &nbsp;·&nbsp; <a href="CITATION.cff">引用 BMWEmu</a></p>
 
 ### 驾驶舱三大件
 

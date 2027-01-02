@@ -9,7 +9,8 @@
 
 **Watch at original speed**　[ID5 + G30 High](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/id5-g30-high.mp4)　·　[CIC High + 6WB](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/cic-6wb.mp4)　·　[Full cockpit](https://github.com/JackieZ123430/BMWEmu-Community/raw/refs/heads/main/docs/video/full.mp4)　**MP4**
 
-<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">Download</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">Gallery</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#emulated-hardware">Hardware</a> &nbsp;·&nbsp; <a href="#connect-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#references-and-acknowledgements">Credits</a></p>
+<p align="center"><a href="https://github.com/JackieZ123430/BMWEmu-Community/releases/latest">Download</a> &nbsp;·&nbsp; <a href="docs/GALLERY.md">Gallery</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#emulated-hardware">Hardware</a> &nbsp;·&nbsp; <a href="#connect-beamng">BeamNG</a> &nbsp;·&nbsp; <a href="#references-and-acknowledgements">Credits</a><br>
+<a href="https://github.com/JackieZ123430/BMWEmu-Community/wiki">Technical Wiki</a> &nbsp;·&nbsp; <a href="https://github.com/JackieZ123430/BMWEmu-Community/discussions">Discussions</a> &nbsp;·&nbsp; <a href="CITATION.cff">Cite BMWEmu</a></p>
 
 ### Three parts of the cockpit
 

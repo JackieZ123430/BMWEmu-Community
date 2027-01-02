@@ -16,7 +16,7 @@ targets = {'Windows-x64': 'BMWEmu.exe', 'macOS-x64': 'BMWEmu.app/Contents/MacOS/
 expected = {}
 for name in subprocess.check_output(['git','ls-tree','--name-only','-r',revision],cwd=root).decode().splitlines():
     if name.startswith(('src/','desktop/','docs/','licenses/','tests/')) or name in (
-            'LICENSE','NOTICE','README.md','README.zh-CN.md','CHANGELOG.md','BMWEmu.py','SECURITY.md',
+            'LICENSE','NOTICE','CITATION.cff','README.md','README.zh-CN.md','CHANGELOG.md','BMWEmu.py','SECURITY.md',
             'CONTRIBUTING.md', 'tools/test_native.py', 'tools/check_tree.py'):
         expected[name] = subprocess.check_output(['git','show',revision+':'+name],cwd=root)
 assert 'BMWEmu.py' in expected and 'desktop/native.py' in expected

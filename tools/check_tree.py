@@ -32,7 +32,7 @@ for name in names:
         if not valid:
             errors.append('Invalid recording format: ' + name)
         continue
-    if path.suffix not in allowed and name not in {'.gitignore', '.gitattributes', 'LICENSE', 'NOTICE',
+    if path.suffix not in allowed and name not in {'.gitignore', '.gitattributes', 'LICENSE', 'NOTICE', 'CITATION.cff',
             'docs/index.html', 'docs/.nojekyll',
             'licenses/IDEmu-NOTICE', 'licenses/IDEmu-LICENSE', 'licenses/HMIEmu-NOTICE', 'licenses/HMIEmu-LICENSE'}:
         errors.append(name)
@@ -55,7 +55,7 @@ for name in names:
             dest = (path.parent / url.split('#')[0]).resolve().relative_to(root).as_posix()
             if dest not in files and not any(f.startswith(dest + '/') for f in files):
                 errors.append(f'{name} -> {url}')
-for name in ('LICENSE', 'NOTICE', 'README.md', 'BMWEmu.py', 'src/idrive_link/game_targets.py'):
+for name in ('LICENSE', 'NOTICE', 'CITATION.cff', 'README.md', 'BMWEmu.py', 'src/idrive_link/game_targets.py'):
     if name not in files:
         errors.append('Missing ' + name)
 

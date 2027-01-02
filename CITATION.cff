@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the version of BMWEmu Community used in your work. See NOTICE for upstream credits."
+type: software
+title: "BMWEmu Community: BMW iDrive and instrument cluster simulator"
+authors:
+  - name: "JackieZ123430"
+    website: "https://github.com/JackieZ123430"
+version: "0.1.1"
+date-released: "2027-01-01"
+commit: "ed59cdb4bf1fcfc02a96d191877f3b9e60c4b66a"
+repository-code: "https://github.com/JackieZ123430/BMWEmu-Community"
+url: "https://jackiez123430.github.io/BMWEmu-Community/"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+keywords:
+  - BMW
+  - iDrive
+  - instrument cluster
+  - simulation
+  - BeamNG
+  - BetterCAN
